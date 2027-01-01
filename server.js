@@ -160,6 +160,8 @@ app.post("/api/admin/cars", auth, upload.array("photos", 8), async (req, res) =>
 
     const car = {
       name,
+      price: req.body.price ? 
+      Number(req.body.price) : null,
       brand: String(req.body.brand || "").slice(0, 60),
       year: req.body.year ? parseInt(req.body.year, 10) || null : null,
       km: String(req.body.km || "").slice(0, 30),
@@ -196,11 +198,15 @@ app.put("/api/admin/cars/:id", auth, upload.array("photos", 8), async (req, res)
 
     const updates = {};
 
-    for (const key of ["name", "brand", "km", "fuel", "transmission", "description"]) {
-      if (req.body[key] !== undefined) {
-        updates[key] = String(req.body[key]).slice(0, key === "description" ? 2000 : 100);
-      }
-    }
+for (const key of ["name", "brand", "km", "fuel", "transmission", "description"]) {
+  if (req.body[key] !== undefined) {
+    updates[key] = String(req.body[key]).slice(0, key === "description" ? 2000 : 100);
+  }
+}
+
+if (req.body.price !== undefined) {
+  updates.price = req.body.price ? Number(req.body.price) : null;
+}
 
     if (req.body.year !== undefined) {
       updates.year = req.body.year ? parseInt(req.body.year, 10) || null : null;
