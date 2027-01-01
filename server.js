@@ -8,6 +8,8 @@ const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+console.log("Supabase URL present:", !!process.env.SUPABASE_URL);
+console.log("Supabase key present:", !!process.env.SUPABASE_SECRET_KEY);
 
 if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) {
   throw new Error("Supabase environment variables are missing.");
