@@ -55,7 +55,7 @@ async function uploadPhotos(files) {
 
   for (const file of files || []) {
     const ext = path.extname(file.originalname).toLowerCase();
-    const fileName = ${crypto.randomUUID()}${ext};
+    const fileName = crypto.randomUUID() + ext;
 
     const { error } = await supabase.storage
       .from(BUCKET)
